@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฝึกหัดธุรกิจระหว่างประเทศ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Sarabun', sans-serif; background: #F5F1E8; color: #2C2C2C; }
+        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+        
+        .card { background: white; border: 1px solid #E8E3D6; border-radius: 12px; box-shadow: 0 4px 20px rgba(184,149,106,0.08); transition: transform 0.3s, box-shadow 0.3s; }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(184,149,106,0.15); }
+        
+        .btn-primary { background: linear-gradient(135deg, #B8956A, #D4AF7A); color: white; padding: 12px 32px; border-radius: 8px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; }
+        .btn-primary:hover { transform: scale(1.05); opacity: 0.95; }
+        
+        .btn-outline { border: 2px solid #B8956A; color: #B8956A; padding: 10px 24px; border-radius: 8px; font-weight: 600; background: white; cursor: pointer; transition: all 0.3s; }
+        .btn-outline:hover { background: #B8956A; color: white; }
+        
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, #B8956A, transparent); margin: 24px 0; }
+        
+        .modal { display: none; position: fixed; inset: 0; background: rgba(44,44,44,0.8); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 16px; max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+        
+        .case-section { background: linear-gradient(135deg, #FAFAF8, #E8E3D6); border-right: 2px solid #B8956A; padding: 32px; overflow-y: auto; }
+        
+        .warning { background: linear-gradient(135deg, #FFF4E6, #FFE8CC); border-left: 4px solid #FF9800; padding: 16px; border-radius: 8px; }
+        .tip { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); border-left: 4px solid #4CAF50; padding: 16px; border-radius: 8px; }
+        
+        textarea { font-family: 'Sarabun', sans-serif; border: 2px solid #E8E3D6; border-radius: 8px; padding: 16px; width: 100%; min-height: 180px; resize: vertical; transition: border 0.3s; }
+        textarea:focus { outline: none; border-color: #B8956A; }
+        
+        @media (max-width: 768px) {
+            .case-section { border-right: none; border-bottom: 2px solid #B8956A; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Landing Page -->
+<div id="landing" class="min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-6xl w-full">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4">แบบฝึกหัดธุรกิจระหว่างประเทศ</h1>
+            <div class="divider max-w-md mx-auto"></div>
+            <p class="text-xl text-gray-600">เลือกกรณีศึกษาเพื่อเริ่มทำแบบฝึกหัด</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="card p-8 cursor-pointer" onclick="startExam(1)">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center text-4xl">🇨🇳</div>
+                <h2 class="text-3xl font-bold text-center mb-2">กรณีศึกษาที่ 1</h2>
+                <h3 class="text-2xl text-center mb-4" style="color: #B8956A;">ประเทศจีน</h3>
+                <div class="divider"></div>
+                <p class="text-center text-gray-700 mb-4">อุตสาหกรรมเสื้อผ้า<br><strong>บริษัท สยามแฟชั่น กรุ๊ป</strong></p>
+                <ul class="space-y-2 text-sm mb-6">
+                    <li>• Product Life Cycle Theory</li>
+                    <li>• SWOT Analysis</li>
+                    <li>• ความเสี่ยงอัตราแลกเปลี่ยน</li>
+                    <li>• Incoterms & Xinjiang Cotton</li>
+                    <li>• E-commerce Strategy</li>
+                </ul>
+                <button class="btn-primary w-full">เริ่มทำข้อสอบ</button>
+            </div>
+            
+            <div class="card p-8 cursor-pointer" onclick="startExam(2)">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-4xl">🇳🇿</div>
+                <h2 class="text-3xl font-bold text-center mb-2">กรณีศึกษาที่ 2</h2>
+                <h3 class="text-2xl text-center mb-4" style="color: #B8956A;">นิวซีแลนด์</h3>
+                <div class="divider"></div>
+                <p class="text-center text-gray-700 mb-4">อุตสาหกรรมปศุสัตว์<br><strong>บริษัท ไทยโปรตีน</strong></p>
+                <ul class="space-y-2 text-sm mb-6">
+                    <li>• Entry Mode Strategy</li>
+                    <li>• SWOT Analysis</li>
+                    <li>• วัฒนธรรมเมารี & Animal Welfare</li>
+                    <li>• Cold Chain & Incoterms</li>
+                    <li>• Premium Positioning</li>
+                </ul>
+                <button class="btn-primary w-full">เริ่มทำข้อสอบ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Exam Page -->
+<div id="exam" style="display: none;">
+    <div class="bg-white border-b shadow-sm sticky top-0 z-50" style="border-color: #E8E3D6;">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between flex-wrap gap-4">
+            <div>
+                <h2 id="examTitle" class="text-2xl font-bold"></h2>
+                <p id="examSub" class="text-sm text-gray-600"></p>
+            </div>
+            <button onclick="goHome()" class="btn-outline">กลับหน้าแรก</button>
+        </div>
+    </div>
+
+    <div class="md:flex" style="min-height: calc(100vh - 80px);">
+        <div class="case-section md:w-2/5" id="caseContent"></div>
+        <div class="md:w-3/5 p-6 md:p-8" id="questionContent"></div>
+    </div>
+</div>
+
+<!-- Feedback Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div class="sticky top-0 bg-white border-b p-6 flex items-center justify-between" style="border-color: #E8E3D6; z-index: 10;">
+            <h3 class="text-2xl font-bold">ข้อเสนอแนะ</h3>
+            <button onclick="closeModal()" class="text-3xl text-gray-500 hover:text-gray-700 leading-none">&times;</button>
+        </div>
+        <div id="modalContent" class="p-6"></div>
+    </div>
+</div>
+
+<script>
+const data = {
+    1: {
+        title: "กรณีศึกษาที่ 1: ประเทศจีน",
+        sub: "อุตสาหกรรมเสื้อผ้า - บริษัท สยามแฟชั่น กรุ๊ป",
+        case: `<h4 class="text-2xl font-bold mb-4">บริษัท สยามแฟชั่น กรุ๊ป จำกัด</h4>
+<p class="mb-4 leading-relaxed">บริษัท สยามแฟชั่น กรุ๊ป เป็นผู้ผลิตเสื้อผ้าสำเร็จรูปชั้นนำของไทย มีฐานการผลิตในสมุทรปราการ ส่งออกไปสหรัฐและยุโรปเป็นหลัก มีประสบการณ์ 15+ ปี ต้องการขยายไปจีนซึ่งเป็นตลาดขนาดใหญ่</p>
+
+<h5 class="font-bold text-lg mb-2">ข้อมูลบริษัท</h5>
+<ul class="mb-4 space-y-1 text-sm">
+<li>• กำลังผลิต: 500,000 ชิ้น/เดือน</li>
+<li>• พนักงาน: 850 คน</li>
+<li>• ผลิตภัณฑ์: เสื้อเชิ้ต กางเกง เสื้อโปโล</li>
+<li>• มาตรฐาน: ISO 9001, WRAP</li>
+<li>• ลูกค้า: H&M, Zara, Uniqlo (OEM)</li>
+</ul>
+
+<h5 class="font-bold text-lg mb-2">สถานการณ์ตลาดจีน</h5>
+<p class="mb-4 leading-relaxed">ตลาดแฟชั่นในจีนมีมูลค่า 500,000 ล้าน USD เติบโต 8-10%/ปี Gen Z-Millennials ชอบแบรนด์ต่างชาติและซื้อผ่าน E-commerce (Tmall, JD, Douyin)</p>
+
+<h5 class="font-bold text-lg mb-2">ความท้าทาย</h5>
+<ul class="space-y-1 text-sm">
+<li>• การแข่งขันสูงจากแบรนด์จีน</li>
+<li>• ความเสี่ยงอัตราแลกเปลี่ยนเงินหยวน</li>
+<li>• ประเด็น Xinjiang Cotton</li>
+<li>• การปรับเข้ากับวัฒนธรรมจีน</li>
+<li>• ต้นทุนโลจิสติกส์</li>
+</ul>`,
+        questions: [
+            {
+                id: "1.1",
+                q: "วิเคราะห์ตำแหน่งของอุตสาหกรรมเสื้อผ้าไทยในกรอบ Product Life Cycle Theory และอธิบายว่าการขยายตลาดไปจีนสอดคล้องกับทฤษฎีนี้อย่างไร (4 คะแนน)",
+                structure: "แบ่ง 3 ส่วน: (1) ระบุระยะในไทย (2) ระบุระยะในจีน (3) วิเคราะห์ความสอดคล้อง",
+                points: [
+                    "อุตสาหกรรมเสื้อผ้าไทยอยู่ในระยะ Maturity - แข่งขันสูง กำไรลดลง เทคโนโลยีพัฒนาแล้ว",
+                    "จีนอยู่ในระยะ Growth-Maturity - ตลาดขยาย ความต้องการสูง เริ่มมีการแข่งขัน",
+                    "การขยายไปจีนสอดคล้อง PLC: (1) หาตลาดใหม่เมื่อตลาดเดิมอิ่มตัว (2) ใช้ความเชี่ยวชาญในตลาดใหม่ (3) ยืดอายุผลิตภัณฑ์",
+                    "ประโยชน์: ลดพึ่งพาตลาดเดิม เพิ่มยอดขาย กระจายความเสี่ยง"
+                ],
+                scoring: ["1 คะแนน - ระบุระยะในไทยถูกต้อง", "1 คะแนน - ระบุระยะในจีนถูกต้อง", "1 คะแนน - อธิบายความสอดคล้อง", "1 คะแนน - วิเคราะห์ประโยชน์"],
+                warnings: ["อย่าสับสนระหว่างระยะอุตสาหกรรมกับผลิตภัณฑ์แต่ละชิ้น", "อย่าลืมอธิบายทำไมสอดคล้อง ไม่ใช่แค่บอกระยะ"],
+                tips: ["จำ 4 ระยะ: Introduction → Growth → Maturity → Decline", "Maturity มักหาตลาดใหม่ พัฒนาผลิตภัณฑ์ ลดต้นทุน"]
+            },
+            {
+                id: "1.2",
+                q: "จงทำ SWOT Analysis ของบริษัท สยามแฟชั่น กรุ๊ป สำหรับการเข้าจีน โดยระบุอย่างน้อยข้อละ 3 ข้อ พร้อมอธิบายสั้นๆ (4 คะแนน)",
+                structure: "แบ่ง 4 ส่วน: S, W, O, T แต่ละส่วนอย่างน้อย 3 ข้อพร้อมอธิบาย",
+                points: [
+                    "Strengths: (1) ประสบการณ์ส่งออก 15+ ปี (2) ลูกค้าโลก H&M Zara (3) มาตรฐาน ISO WRAP (4) กำลังผลิต 500K ชิ้น/เดือน",
+                    "Weaknesses: (1) ไม่มีประสบการณ์จีน (2) ไม่มีแบรนด์ตัวเอง (OEM) (3) เสี่ยงอัตราแลกเปลี่ยน (4) ไม่เข้าใจวัฒนธรรมจีน",
+                    "Opportunities: (1) ตลาดใหญ่ 500,000 ล้าน USD (2) เติบโต 8-10%/ปี (3) Gen Z-Millennials ชอบแบรนด์ต่างชาติ (4) E-commerce เติบโตเร็ว",
+                    "Threats: (1) แข่งขันสูงจากแบรนด์จีน (2) ประเด็น Xinjiang Cotton (3) ต้นทุนโลจิสติกส์ (4) กฎระเบียบซับซ้อน"
+                ],
+                scoring: ["1 คะแนน - S ครบ 3 ข้อ", "1 คะแนน - W ครบ 3 ข้อ", "1 คะแนน - O ครบ 3 ข้อ", "1 คะแนน - T ครบ 3 ข้อ"],
+                warnings: ["อย่าสับสน S-W (ภายใน) กับ O-T (ภายนอก)", "S/W ต้องเป็นของบริษัท ไม่ใช่ของตลาด"],
+                tips: ["ใช้ข้อมูลจากกรณีศึกษา", "Strengths ต้องแตกต่างจากคู่แข่ง", "O มองจากแนวโน้มตลาด เทคโนโลยี"]
+            },
+            {
+                id: "1.3",
+                q: "อธิบายความเสี่ยงจากอัตราแลกเปลี่ยนเงินหยวน (CNY) ที่บริษัทอาจเผชิญ และเสนอกลยุทธ์จัดการอย่างน้อย 2 วิธี (4 คะแนน)",
+                structure: "แบ่ง 2 ส่วน: (1) อธิบายความเสี่ยง (2) เสนอกลยุทธ์ 2 วิธี",
+                points: [
+                    "Transaction Exposure: CNY แข็งค่า → สินค้าไทยแพงขึ้น ขายยาก หรือ CNY อ่อน → แปลงเป็น THB ได้น้อย",
+                    "ผลกระทบ: กำไรลดลง แข่งขันยาก ไม่แน่นอนในการวางแผน Cash flow ไม่มั่นคง",
+                    "Forward Contract: ตกลงอัตราล่วงหน้า - ข้อดี: ลดความเสี่ยง แน่นอน, ข้อเสีย: ไม่ได้ประโยชน์ถ้าอัตราดีขึ้น",
+                    "Natural Hedge: หาวัตถุดิบหรือจ้างผลิตบางส่วนในจีนเป็น CNY - ข้อดี: ลดความเสี่ยงธรรมชาติ ไม่มีค่าใช้จ่าย, ข้อเสีย: ต้องปรับ supply chain"
+                ],
+                scoring: ["1 คะแนน - อธิบายความเสี่ยง", "1 คะแนน - อธิบายผลกระทบ", "2 คะแนน - เสนอ 2 กลยุทธ์ชัดเจน"],
+                warnings: ["อย่าสับสน Transaction, Translation, Economic exposure", "กลยุทธ์ต้องเป็นไปได้จริงสำหรับ SME"],
+                tips: ["Forward Contract เหมาะกับธุรกรรมที่แน่นอน", "Natural Hedge คือทำให้รายได้-ค่าใช้จ่ายเป็นสกุลเดียวกัน"]
+            },
+            {
+                id: "1.4",
+                q: "บริษัทจะส่งเสื้อผ้า 1 ตู้คอนเทนเนอร์ไปจีน จงแนะนำ Incoterms ที่เหมาะสมพร้อมเหตุผล และอธิบายว่าควรจัดการกับประเด็น Xinjiang Cotton อย่างไร (4 คะแนน)",
+                structure: "แบ่ง 2 ส่วน: (1) แนะนำ Incoterms + เหตุผล (2) จัดการ Xinjiang Cotton",
+                points: [
+                    "Incoterms: FOB หรือ CIF เหมาะสม",
+                    "FOB - ควบคุมต้นทุนขนส่ง ผู้ซื้อจัดการเอง ความรับผิดชอบโอนที่ท่าต้นทาง",
+                    "CIF - ให้บริการครบวงจร รับผิดชอบถึงท่าปลายทาง สะดวกลูกค้า",
+                    "Xinjiang Cotton: ประเด็นสิทธิมนุษยชน สหรัฐ-ยุโรปคว่ำบาตร",
+                    "วิธีจัดการ: (1) ใช้ BCI Cotton (2) Traceability ระบุแหล่งที่มาชัด (3) Supply Chain Transparency (4) นโยบาย Ethical Sourcing (5) สื่อสารกับลูกค้าเดิม"
+                ],
+                scoring: ["1 คะแนน - แนะนำ Incoterms ถูกต้อง", "1 คะแนน - อธิบายเหตุผล", "1 คะแนน - อธิบายประเด็น Xinjiang", "1 คะแนน - วิธีจัดการ"],
+                warnings: ["อย่าแนะนำ EXW (ไม่เหมาะสำหรับผู้ส่งออกใหม่)", "Xinjiang ไม่ใช่แค่เรื่องจีน แต่กระทบลูกค้าสหรัฐด้วย"],
+                tips: ["FOB/CIF เหมาะสำหรับทางเรือ", "BCI (Better Cotton Initiative) เป็นมาตรฐานโลก"]
+            },
+            {
+                id: "1.5",
+                q: "เสนอกลยุทธ์การตลาดผ่าน E-commerce ในจีน (Tmall, JD.com, Douyin) และอธิบายว่าควรปรับกลยุทธ์ให้เข้ากับวัฒนธรรมจีนอย่างไร (4 คะแนน)",
+                structure: "แบ่ง 2 ส่วน: (1) กลยุทธ์ E-commerce แต่ละแพลตฟอร์ม (2) ปรับตามวัฒนธรรม",
+                points: [
+                    "Tmall: B2C ใหญ่สุด เหมาะ brand building + premium → flagship store, Tmall Ads, ร่วม 11.11",
+                    "JD.com: เน้นของแท้ จัดส่งเร็ว → สร้างความเชื่อถือ ใช้ JD Logistics",
+                    "Douyin: Live commerce, KOL marketing → เข้าถึง Gen Z ผ่าน live streaming, short video",
+                    "วัฒนธรรม: (1) สีแดง-ทอง (โชคดี) (2) เลข 8,6,9 มงคล (3) เทศกาล: ตรุษจีน 11.11 618",
+                    "Localization: ชื่อแบรนด์จีน คำโฆษณาเข้าใจง่าย, Social proof: รีวิว influencer, WeChat/Weibo, Mobile-first"
+                ],
+                scoring: ["1 คะแนน - กลยุทธ์ Tmall/JD", "1 คะแนน - กลยุทธ์ Douyin", "1 คะแนน - ปรับตามวัฒนธรรม", "1 คะแนน - Localization"],
+                warnings: ["อย่าใช้กลยุทธ์ไทย/ตะวันตกโดยตรง", "เลข 4 อัปมงคล (เสียงเหมือน 'ตาย')", "Facebook, Google ใช้ไม่ได้ในจีน"],
+                tips: ["11.11 (Singles' Day) คือวันช้อปปิ้งใหญ่สุดโลก", "Live streaming ในจีนมีมูลค่าหลายแสนล้าน USD/ปี", "KOL มีอิทธิพลมากในจีน"]
+            }
+        ]
+    },
+    2: {
+        title: "กรณีศึกษาที่ 2: นิวซีแลนด์",
+        sub: "อุตสาหกรรมปศุสัตว์ - บริษัท ไทยโปรตีน",
+        case: `<h4 class="text-2xl font-bold mb-4">บริษัท ไทยโปรตีน จำกัด (มหาชน)</h4>
+<p class="mb-4 leading-relaxed">บริษัท ไทยโปรตีน เป็นผู้นำผลิตภัณฑ์อาหารโปรตีนในไทย มีธุรกิจเนื้อสัตว์ แปรรูปอาหาร ต้องการขยายไปนิวซีแลนด์เพื่อเข้าถึงวัตถุดิบคุณภาพและเทคโนโลยีทันสมัย</p>
+
+<h5 class="font-bold text-lg mb-2">ข้อมูลบริษัท</h5>
+<ul class="mb-4 space-y-1 text-sm">
+<li>• รายได้: 12,000 ล้านบาท/ปี</li>
+<li>• พนักงาน: 3,500 คน</li>
+<li>• สาขา: เนื้อหมู ไก่ แปรรูป</li>
+<li>• ตลาด: ไทย 70%, ส่งออก 30%</li>
+<li>• แบรนด์: "ThaiProtein"</li>
+</ul>
+
+<h5 class="font-bold text-lg mb-2">สถานการณ์นิวซีแลนด์</h5>
+<p class="mb-4 leading-relaxed">NZ เป็นผู้ส่งออกปศุสัตว์ชั้นนำ มีมาตรฐาน animal welfare สูง ภาพลักษณ์ "สะอาด เขียว ธรรมชาติ" วัฒนธรรมเมารีมีบทบาทสำคัญ รัฐบาลสนับสนุนการลงทุนต่างชาติ</p>
+
+<h5 class="font-bold text-lg mb-2">โอกาส</h5>
+<ul class="mb-4 space-y-1 text-sm">
+<li>• วัตถุดิบคุณภาพสูง (grass-fed, organic)</li>
+<li>• เทคโนโลยีและมาตรฐาน world-class</li>
+<li>• ฐานส่งออกเอเชีย-แปซิฟิก</li>
+<li>• ภาพลักษณ์ premium "Made in NZ"</li>
+</ul>
+
+<h5 class="font-bold text-lg mb-2">ความท้าทาย</h5>
+<ul class="space-y-1 text-sm">
+<li>• ระยะทางไกล ต้นทุนโลจิสติกส์สูง</li>
+<li>• Animal Welfare เข้มงวด</li>
+<li>• เคารพวัฒนธรรมเมารี Treaty of Waitangi</li>
+<li>• ผ่านการตรวจสอบ OIO</li>
+<li>• ค่าแรงสูง กฎหมายเข้มงวด</li>
+</ul>`,
+        questions: [
+            {
+                id: "2.1",
+                q: "เปรียบเทียบ Entry Mode อย่างน้อย 3 รูปแบบที่เหมาะสมสำหรับบริษัท ไทยโปรตีน ในการเข้านิวซีแลนด์ และแนะนำรูปแบบที่ดีที่สุดพร้อมเหตุผล (4 คะแนน)",
+                structure: "แบ่ง 2 ส่วน: (1) เปรียบเทียบ 3 Entry Modes (ข้อดี-ข้อเสีย) (2) แนะนำที่ดีที่สุด",
+                points: [
+                    "Joint Venture กับฟาร์มท้องถิ่น - ข้อดี: แบ่งความเสี่ยง เรียนรู้ local knowledge เข้าถึงเครือข่าย, ข้อเสีย: ขัดแย้งได้ แบ่งกำไร",
+                    "Acquisition (ซื้อกิจการ) - ข้อดี: เข้าตลาดเร็ว ได้ทรัพยากรพร้อม ได้ brand, ข้อเสีย: ลงทุนสูงมาก ต้องผ่าน OIO integration ยาก",
+                    "Greenfield Investment - ข้อดี: ควบคุมเต็มที่ ไม่มีปัญหาเดิม สร้างตามต้องการ, ข้อเสีย: ใช้เวลานาน เสี่ยงสูง ต้นทุนสูง",
+                    "แนะนำ: Joint Venture เหมาะสุด เพราะ - ลดความเสี่ยงตลาดใหม่ เรียนรู้ animal welfare ใช้เครือข่ายคู่ค้า ผ่าน OIO ง่าย แบ่งต้นทุน"
+                ],
+                scoring: ["1 คะแนน - อธิบาย Entry Mode ที่ 1", "1 คะแนน - อธิบาย Entry Mode ที่ 2", "1 คะแนน - อธิบาย Entry Mode ที่ 3", "1 คะแนน - แนะนำ+เหตุผล"],
+                warnings: ["อย่าแนะนำ Export (ไม่ใช่การเข้าสู่ตลาดจริง)", "ต้องพิจารณา OIO", "ต้องพิจารณาทรัพยากรบริษัท"],
+                tips: ["Entry Mode: ระดับควบคุม vs ความเสี่ยง/ต้นทุน", "JV เหมาะกับธุรกิจต้องการ local knowledge", "NZ เปิดกว้าง แต่ OIO ตรวจสอบที่ดินและธุรกิจใหญ่"]
+            },
+            {
+                id: "2.2",
+                q: "จงทำ SWOT Analysis ของบริษัท ไทยโปรตีน สำหรับการลงทุนในนิวซีแลนด์ โดยระบุอย่างน้อยข้อละ 3 ข้อ พร้อมอธิบายสั้นๆ (4 คะแนน)",
+                structure: "แบ่ง 4 ส่วน: S, W, O, T อย่างน้อย 3 ข้อต่อส่วน",
+                points: [
+                    "Strengths: (1) ขนาดใหญ่ รายได้ 12,000 ล้านบาท (2) ประสบการณ์ส่งออก 30% (3) มีแบรนด์ในไทย (4) เข้าใจตลาดเอเชีย",
+                    "Weaknesses: (1) ไม่มีประสบการณ์ NZ (2) ไม่รู้มาตรฐาน animal welfare สูง (3) ไม่เข้าใจวัฒนธรรมเมารี (4) ระยะทางไกล",
+                    "Opportunities: (1) วัตถุดิบคุณภาพ grass-fed organic (2) เทคโนโลยี know-how ทันสมัย (3) ภาพลักษณ์ premium (4) ฐานส่งออกเอเชีย (5) FTA ไทย-NZ",
+                    "Threats: (1) ต้นทุนสูง (ค่าแรง ที่ดิน logistics) (2) กฎระเบียบเข้มงวด (3) คู่แข่งท้องถิ่นแข็งแกร่ง (4) อัตราแลกเปลี่ยน NZD (5) ภัยธรรมชาติ"
+                ],
+                scoring: ["1 คะแนน - S ครบ 3 ข้อ", "1 คะแนน - W ครบ 3 ข้อ", "1 คะแนน - O ครบ 3 ข้อ", "1 คะแนน - T ครบ 3 ข้อ"],
+                warnings: ["อย่าสับสน S-W (ภายใน) กับ O-T (ภายนอก)", "O ของ NZ ไม่ใช่ของไทย", "เฉพาะเจาะจงอุตสาหกรรมปศุสัตว์"],
+                tips: ["NZ มีภาพลักษณ์ 'clean & green' ดีสุดโลก", "Animal welfare เป็นข้อได้เปรียบ NZ", "FTA ไทย-NZ ช่วยลดภาษี"]
+            },
+            {
+                id: "2.3",
+                q: "อธิบายความสำคัญของวัฒนธรรมเมารี (Māori) และ Animal Welfare ในบริบทธุรกิจนิวซีแลนด์ และเสนอแนวทางที่บริษัทควรปฏิบัติ (4 คะแนน)",
+                structure: "แบ่ง 2 ส่วน: (1) อธิบายความสำคัญ (2) เสนอแนวทางปฏิบัติ",
+                points: [
+                    "วัฒนธรรมเมารี: ชนพื้นเมือง Treaty of Waitangi (1840) รับรองสิทธิ์ เมารีมีอิทธิพลในสังคม การเมือง เศรษฐกิจ",
+                    "แนวคิด Kaitiakitanga (ปกป้องสิ่งแวดล้อม) และ Whanaungatanga (ความสัมพันธ์) สำคัญมาก",
+                    "Animal Welfare: NZ มี Animal Welfare Act 1999 เข้มงวดสุดโลก ห้ามทำร้าย ต้องดูแลความเป็นอยู่สัตว์",
+                    "5 Freedoms: (1) ปลอดหิว (2) ปลอดเจ็บป่วย (3) ปลอดทุกข์ทรมาน (4) มีอิสระแสดงพฤติกรรม (5) ปลอดกลัว",
+                    "แนวทางเมารี: (1) ปรึกษา iwi (เผ่า) ท้องถิ่น (2) จ้างงาน partner กับธุรกิจเมารี (3) เรียนรู้เคารพวัฒนธรรม (4) ใช้ Māori advisor (5) CSR ชุมชน",
+                    "แนวทาง Animal Welfare: (1) ปฏิบัติตาม Act (2) รับรอง SPCA (3) ฝึกอบรมพนักงาน (4) โปร่งใส audit ได้ (5) สื่อสาร commitment"
+                ],
+                scoring: ["1 คะแนน - อธิบายความสำคัญเมารี", "1 คะแนน - อธิบายความสำคัญ Animal Welfare", "1 คะแนน - แนวทางปฏิบัติเมารี", "1 คะแนน - แนวทาง Animal Welfare"],
+                warnings: ["อย่าดูถูกว่าเรื่องเล็ก - มีผลต่อการลงทุนจริง", "Treaty of Waitangi ใช้บังคับปัจจุบัน", "Animal Welfare ไม่ใช่แค่กฎหมาย แต่คาดหวังสังคม"],
+                tips: ["เคารพเมารีเป็น 'กลยุทธ์ทางธุรกิจ'", "Animal Welfare เป็น competitive advantage NZ", "SPCA เป็นองค์กรสำคัญ", "Iwi คือเผ่า"]
+            },
+            {
+                id: "2.4",
+                q: "อธิบาย Cold Chain Management และแนะนำ Incoterms ที่เหมาะสมสำหรับขนส่งผลิตภัณฑ์แช่แข็งจากนิวซีแลนด์กลับไทย พร้อมระบุความเสี่ยง (4 คะแนน)",
+                structure: "แบ่ง 3 ส่วน: (1) อธิบาย Cold Chain (2) แนะนำ Incoterms (3) ระบุความเสี่ยง",
+                points: [
+                    "Cold Chain: ระบบโลจิสติกส์รักษาอุณหภูมิคงที่ (-18°C ถึง -25°C แช่แข็ง, 0-4°C แช่เย็น)",
+                    "ประกอบด้วย: Pre-cooling, Cold storage, Refrigerated transport, Temperature monitoring, Last-mile delivery",
+                    "สำคัญ: รักษาคุณภาพ ความสด ความปลอดภัย ยืดอายุ ลดการสูญเสีย ปฏิบัติตามกฎหมาย",
+                    "Incoterms: CIF (Cost Insurance Freight) เหมาะสม - ผู้ขาย NZ รับผิดชอบถึงท่าไทย รวมประกัน มีประสบการณ์ cold chain ดีกว่า",
+                    "ความเสี่ยง: (1) Temperature break อุณหภูมิขาด→เน่าเสีย (2) ความล่าช้า (3) อุปกรณ์เสีย (4) ไฟฟ้าดับ (5) ถ่ายโอนไม่ดี (6) ไม่มี real-time monitoring (7) ศุลกากรช้า"
+                ],
+                scoring: ["1 คะแนน - อธิบาย Cold Chain", "1 คะแนน - แนะนำ Incoterms+เหตุผล", "1 คะแนน - ระบุความเสี่ยง", "1 คะแนน - เสนอวิธีลดความเสี่ยง"],
+                warnings: ["อย่าแนะนำ FOB สำหรับผู้นำเข้าไม่มีประสบการณ์", "Temperature break ร้ายแรง - สินค้าเสียทั้งหมดได้", "ต้องมี temperature logger"],
+                tips: ["NZ-ไทย 7-14 วัน (เรือ) ต้องรักษาอุณหภูมิตลอด", "Reefer container คือตู้เย็นพิเศษ", "Insurance สำคัญมาก", "IoT sensors monitor real-time"]
+            },
+            {
+                id: "2.5",
+                q: "เสนอกลยุทธ์ Premium Positioning และ Storytelling สำหรับนำผลิตภัณฑ์จาก NZ มาขายในไทย โดยเน้นสร้างมูลค่าเพิ่มและความแตกต่าง (4 คะแนน)",
+                structure: "แบ่ง 2 ส่วน: (1) กลยุทธ์ Premium Positioning (2) กลยุทธ์ Storytelling",
+                points: [
+                    "Premium Positioning: วางเป็นสินค้าพรีเมียม ราคาสูงกว่าแต่คุ้มค่า",
+                    "องค์ประกอบ: จุดขาย Grass-fed Organic Free-range High welfare, ตลาดเป้าหมาย Middle-upper class Health-conscious Millennials, ราคา 30-50% สูงกว่า",
+                    "ช่องทาง: Supermarket premium (Tops, Gourmet Market), Online (Lazada Premium), Packaging สวยงาม เน้นธรรมชาติ",
+                    "Storytelling: (1) Origin story ธรรมชาติบริสุทธิ์ NZ (2) Quality story มาตรฐานสูงสุด (3) Sustainability ใส่ใจสิ่งแวดล้อม (4) Traceability ตามรอยถึงฟาร์ม (5) People story เกษตรกรใส่ใจ (6) Health benefit โปรตีนคุณภาพ",
+                    "Content marketing: Video ฟาร์มใน NZ, Influencer health & fitness, Recipe content, Behind-the-scenes, Certificate & awards"
+                ],
+                scoring: ["1 คะแนน - Premium Positioning ชัดเจน", "1 คะแนน - Storytelling elements ครบ", "1 คะแนน - ช่องทางและการสื่อสาร", "1 คะแนน - เชื่อมโยงจุดแข็ง NZ"],
+                warnings: ["Premium ไม่ใช่แค่ตั้งราคาสูง ต้องมีคุณค่าจริง", "Storytelling ต้องเป็นจริง ไม่ใช่โฆษณาเท็จ", "ต้อง consistent ทุก touchpoint"],
+                tips: ["Clean & Green ของ NZ เป็นจุดขายแข็ง", "คนไทยพร้อมจ่ายเพิ่มสำหรับคุณภาพ", "Grass-fed มีโอเมก้า-3 สูงกว่า", "QR code สำหรับ traceability"]
+            }
+        ]
+    }
+};
+
+let exam = null;
+
+function startExam(n) {
+    exam = data[n];
+    document.getElementById('landing').style.display = 'none';
+    document.getElementById('exam').style.display = 'block';
+    document.getElementById('examTitle').textContent = exam.title;
+    document.getElementById('examSub').textContent = exam.sub;
+    document.getElementById('caseContent').innerHTML = exam.case;
+    
+    let html = '';
+    exam.questions.forEach(q => {
+        html += `
+            <div class="card p-6 mb-6">
+                <div class="inline-block px-4 py-1 rounded-full text-sm font-bold text-white mb-3" style="background: #B8956A;">
+                    ข้อที่ ${q.id}
+                </div>
+                <p class="text-gray-800 mb-4 leading-relaxed">${q.q}</p>
+                <textarea id="ans-${q.id}" placeholder="พิมพ์คำตอบของคุณที่นี่..."></textarea>
+                <div class="mt-4 text-right">
+                    <button onclick="showModal('${q.id}')" class="btn-primary">
+                        ดูข้อเสนอแนะ →
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+    document.getElementById('questionContent').innerHTML = html;
+}
+
+function showModal(qid) {
+    const q = exam.questions.find(x => x.id === qid);
+    if (!q) return;
+    
+    let html = `
+        <div class="space-y-6">
+            <div style="border-left: 4px solid #B8956A; padding-left: 16px;">
+                <h4 class="font-bold text-lg mb-2">คำถาม</h4>
+                <p class="text-gray-700">${q.q}</p>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div>
+                <h4 class="font-bold text-xl mb-3">📋 โครงสร้างคำตอบที่ดี</h4>
+                <p class="text-gray-700 leading-relaxed">${q.structure}</p>
+            </div>
+            
+            <div class="rounded-lg p-5" style="background: linear-gradient(135deg, #F5F1E8, #E8E3D6);">
+                <h4 class="font-bold text-xl mb-3">✨ จุดสำคัญที่ควรกล่าวถึง</h4>
+                <ul class="space-y-3">
+                    ${q.points.map(p => `<li class="flex items-start"><span style="color: #B8956A;" class="mr-2 mt-1">•</span><span>${p}</span></li>`).join('')}
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-bold text-xl mb-3">🎯 เกณฑ์การให้คะแนน (4 คะแนน)</h4>
+                <ul class="space-y-2">
+                    ${q.scoring.map(s => `<li class="flex items-start"><span style="color: #B8956A;" class="mr-2">▸</span><span>${s}</span></li>`).join('')}
+                </ul>
+            </div>
+            
+            <div class="warning">
+                <h4 class="font-bold text-lg mb-3">⚠️ ข้อควรระวัง</h4>
+                <ul class="space-y-2">
+                    ${q.warnings.map(w => `<li class="flex items-start"><span class="mr-2">⚠️</span><span>${w}</span></li>`).join('')}
+                </ul>
+            </div>
+            
+            <div class="tip">
+                <h4 class="font-bold text-lg mb-3">💡 เคล็ดลับ</h4>
+                <ul class="space-y-2">
+                    ${q.tips.map(t => `<li class="flex items-start"><span class="mr-2">💡</span><span>${t}</span></li>`).join('')}
+                </ul>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('modalContent').innerHTML = html;
+    document.getElementById('modal').classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+}
+
+function goHome() {
+    document.getElementById('exam').style.display = 'none';
+    document.getElementById('landing').style.display = 'flex';
+    exam = null;
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
